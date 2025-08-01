@@ -1,0 +1,41 @@
+# Include production requirements
+-r requirements.txt
+
+# Testing dependencies
+pytest==7.4.3
+pytest-flask==1.3.0
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+coverage==7.3.2
+
+# Development tools
+black==23.11.0
+flake8==6.1.0
+isort==5.12.0
+mypy==1.7.1
+
+# Documentation
+Sphinx==7.2.6
+sphinx-rtd-theme==1.3.0
+
+# Security scanning
+bandit==1.7.5
+safety==2.3.4
+
+# Debugging
+pdb++==0.10.3
+flask-debugtoolbar==0.14.1
+
+# Database migrations
+Flask-Migrate==4.0.5
+
+# Code quality
+pre-commit==3.6.0
+autopep8==2.0.4
+
+# Performance profiling
+py-spy==0.3.14
+line-profiler==4.1.1
+
+# Environment management
+python-dotenv==1.0.0

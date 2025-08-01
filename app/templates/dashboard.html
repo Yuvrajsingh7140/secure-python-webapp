@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Secure Python WebApp{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-md-12">
+        <h2>📊 Dashboard</h2>
+        <p class="text-muted">Welcome back, {{ user.username }}!</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">👤 Profile Info</h5>
+                <p class="card-text">
+                    <strong>Username:</strong> {{ user.username }}<br>
+                    <strong>Email:</strong> {{ user.email }}<br>
+                    <strong>Member since:</strong> {{ user.created_at.strftime('%B %Y') }}
+                </p>
+                <a href="{{ url_for('auth.profile') }}" class="btn btn-primary btn-sm">
+                    View Profile
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">🔒 Security</h5>
+                <p class="card-text">
+                    Your account is protected with advanced security features 
+                    including rate limiting and secure session management.
+                </p>
+                <a href="{{ url_for('auth.change_password') }}" class="btn btn-outline-secondary btn-sm">
+                    Change Password
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">📊 API Access</h5>
+                <p class="card-text">
+                    Access secure API endpoints with proper authentication 
+                    and rate limiting protection.
+                </p>
+                <button onclick="testSecureAPI()" class="btn btn-success btn-sm">
+                    Test API
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>🔍 Activity Log</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Time</th>
+                                <th>IP Address</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activity-log">
+                            <tr>
+                                <td>Login</td>
+                                <td>{{ user.last_login.strftime('%Y-%m-%d %H:%M:%S') if user.last_login else 'N/A' }}</td>
+                                <td>{{ user.last_login_ip or 'N/A' }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4 mb-5">
+    <div class="col-md-12">
+        <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading">💡 Tips</h4>
+            <ul class="mb-0">
+                <li>Use strong, unique passwords for your account</li>
+                <li>Enable two-factor authentication when available</li>
+                <li>Regularly review your account activity</li>
+                <li>Report any suspicious activity immediately</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function testSecureAPI() {
+    fetch('/api/secure-data', {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'same-origin'
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            alert('API Error: ' + data.error);
+        } else {
+            alert('API Response: ' + JSON.stringify(data, null, 2));
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('API request failed');
+    });
+}
+</script>
+{% endblock %}

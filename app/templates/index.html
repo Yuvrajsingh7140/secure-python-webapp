@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Secure Python WebApp{% endblock %}
+
+{% block content %}
+<div class="row mt-5">
+    <div class="col-lg-8 mx-auto">
+        <div class="jumbotron bg-light p-5 rounded-3">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold">🔒 Secure Python Web Application</h1>
+                <p class="col-md-8 fs-4">
+                    A production-ready Flask application with comprehensive security features, 
+                    DevOps integration, and modern deployment practices.
+                </p>
+                {% if not current_user.is_authenticated %}
+                <a class="btn btn-primary btn-lg" href="{{ url_for('auth.login') }}" role="button">
+                    Get Started
+                </a>
+                <a class="btn btn-outline-secondary btn-lg ms-2" href="{{ url_for('auth.register') }}" role="button">
+                    Register
+                </a>
+                {% else %}
+                <a class="btn btn-success btn-lg" href="{{ url_for('dashboard') }}" role="button">
+                    Go to Dashboard
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-12">
+        <h2 class="text-center mb-4">🛡️ Security Features</h2>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">🔐 Authentication</h5>
+                <p class="card-text">
+                    Secure user authentication with password hashing, 
+                    account lockout, and session management.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">🚫 Rate Limiting</h5>
+                <p class="card-text">
+                    DDoS protection with intelligent rate limiting 
+                    for different endpoints and user actions.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">🛡️ Input Validation</h5>
+                <p class="card-text">
+                    Comprehensive input sanitization and validation 
+                    to prevent XSS and injection attacks.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-12">
+        <h2 class="text-center mb-4">🚀 DevOps Features</h2>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">🐳 Containerization</h5>
+                <p class="card-text">
+                    Docker containers with multi-stage builds 
+                    for optimal security and performance.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">☸️ Kubernetes</h5>
+                <p class="card-text">
+                    Production-ready Kubernetes deployments 
+                    with health checks and auto-scaling.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">🔄 CI/CD Pipeline</h5>
+                <p class="card-text">
+                    Automated testing, security scanning, 
+                    and deployment with GitHub Actions.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 mb-5">
+    <div class="col-md-12">
+        <div class="alert alert-info text-center" role="alert">
+            <h4 class="alert-heading">📚 Learn More</h4>
+            <p class="mb-0">
+                This application demonstrates best practices for secure Python web development 
+                with modern DevOps practices. Check the README for deployment instructions.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
